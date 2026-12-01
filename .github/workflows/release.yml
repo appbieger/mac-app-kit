@@ -1,0 +1,59 @@
+name: Release (reusable)
+
+# Builds and uploads a tagged version to App Store Connect. Never submits it for review.
+# The caller passes `secrets: inherit` and runs on a `v*` tag.
+on:
+  workflow_call:
+    inputs:
+      project:
+        description: Xcode project name without `.xcodeproj`.
+        required: true
+        type: string
+      scheme:
+        description: Scheme to archive. Defaults to the project name.
+        required: false
+        type: string
+        default: ""
+      runner:
+        required: false
+        type: string
+        default: xcode-27
+      xcode:
+        required: false
+        type: string
+        default: /Applications/Xcode_27.2.app
+    secrets:
+      ASC_KEY_ID: { required: true }
+      ASC_ISSUER_ID: { required: true }
+      ASC_KEY_CONTENT: { required: true }
+      APP_CERTIFICATE: { required: true }
+      INSTALLER_CERTIFICATE: { required: true }
+      CERTIFICATE_PASSWORD: { required: true }
+      PROVISIONING_PROFILE: { required: true }
+      TEAM_ID: { required: true }
+
+jobs:
+  release:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 45
+    environment: app-store
+    env:
+      DEVELOPER_DIR: ${{ inputs.xcode }}
+      KIT_PROJECT: ${{ inputs.project }}
+      KIT_SCHEME: ${{ inputs.scheme || inputs.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - run: bundle install
+      - run: bundle exec fastlane mac release
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+          APP_CERTIFICATE: ${{ secrets.APP_CERTIFICATE }}
+          INSTALLER_CERTIFICATE: ${{ secrets.INSTALLER_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.CERTIFICATE_PASSWORD }}
+          PROVISIONING_PROFILE: ${{ secrets.PROVISIONING_PROFILE }}
+          TEAM_ID: ${{ secrets.TEAM_ID }}

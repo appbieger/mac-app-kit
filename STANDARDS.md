@@ -1,0 +1,78 @@
+# Mac app standards
+
+The single source of truth for how appbieger builds, tests, and ships macOS apps. Every app repository links to this file from its `CLAUDE.md`. Change a rule here, not in an app.
+
+Version: 1.0.0 (2026-12-01). Derived from XHome Menue.
+
+## Product and business model
+
+- The source code is public on GitHub under the MIT License from the first commit.
+- A signed build is sold in the Mac App Store for a few euros. Anyone can build it from source for free.
+- The app name and icon aren't covered by the MIT License. The README says so.
+- No tracking and no analytics. Data goes only to the user's own devices and services.
+- Build only what the MVP in `docs/roadmap.md` lists. Put extra ideas in `IDEAS.md`.
+
+## Support
+
+- Bugs and feature requests go to GitHub Issues, with the templates from this kit.
+- Setup questions go to GitHub Discussions.
+- There is no email support. The README, the App Store support page, and the website say so.
+- The app has a **Give feedback** menu item that opens a prefilled GitHub issue (`Feedback.swift` from the template).
+- Hardware or services the developer can't test are marked as community-supported, without warranty.
+
+## Language
+
+- Code, identifiers, comments, commit messages, ADRs, and developer docs are in English.
+- UI strings never live in code. They go in a String Catalog (`Localizable.xcstrings`) with German and English from the first version.
+- The user guide exists in English (`docs/user-guide.md`) and German (`docs/benutzerhandbuch.md`).
+- Private notes (product concept, business) live in a separate private repository and may be in German.
+- Follow the Swift API Design Guidelines.
+
+## Technology
+
+- Deployment target: macOS 14 Sonoma.
+- Swift and SwiftUI, Apple frameworks only. A third-party dependency in the app needs an ADR. Test-only and build-only tools (swift-snapshot-testing, fastlane) are allowed exceptions.
+- Menu bar apps use `MenuBarExtra` and have no Dock icon.
+- App Sandbox on, only the entitlements the app needs.
+- Credentials live in the Keychain, never in files, `UserDefaults`, or the repository.
+- Every app has a built-in offline demo mode. App Review, UI tests, and screenshots use it.
+
+## Tests
+
+- New or changed core logic comes with unit tests (XCTest or Swift Testing).
+- Main flows have UI tests that run in demo mode.
+- The app's own views have snapshot tests in light and dark mode, German and English. Record reference images only for intended UI changes, on the CI runner's macOS version, and say so in the commit.
+- No fixed coverage percentage. Coverage of the core logic must not drop.
+- GitHub Actions runs all tests with coverage on every push to `main` (reusable workflow `tests.yml`).
+- Until version 1.0 is live, run only unit and snapshot tests locally before a commit and check the CI result before the session ends. After 1.0, run all tests before every commit.
+- Never commit with failing tests.
+
+## Screenshots and user guide
+
+- `ScreenshotUITests` captures every screen in demo mode, in both languages and appearances, with names like `en-light-02-setup-welcome`.
+- CI exports them to `docs/screenshots/<language>-<appearance>/` and commits changes back with `docs: update screenshots [skip ci]`.
+- App Store screenshots are composed locally on a Retina Mac into `fastlane/store/` and committed after a visual check.
+- Every user-visible change updates both user guides and the screenshot list in the same commit.
+
+## Release
+
+- App Store texts live in `fastlane/metadata/<locale>/` for `de-DE` and `en-US`, plus `review_information/notes.txt` with demo-mode instructions for the reviewer.
+- A tag `vX.Y.Z` starts the reusable `release.yml` workflow. It builds, signs, and uploads build, texts, and screenshots to App Store Connect through the shared Fastfile.
+- Submitting for review stays a manual step in App Store Connect.
+- Signing certificates, provisioning profile, and the App Store Connect API key are GitHub secrets in the `app-store` environment, never in the repository.
+
+## Architecture decisions
+
+- Write an ADR in `docs/adr/` before any change to architecture, dependencies, security, or distribution. Use `docs/adr/template.md`.
+- New apps start with the standard ADRs 0001 to 0008 from the template. App-specific ADRs start at 0009.
+- Never rewrite an accepted ADR. Supersede it and set the old one to `Superseded`.
+- To deviate from these standards, write an ADR in the app first and ask for approval. If the deviation should apply to every app, change this file instead.
+
+## Working rules
+
+- Work in small steps. The app builds after every step, then commit.
+- Until the first App Store release, commit directly to `main`. Pull requests start after the first release.
+- Never commit credentials, addresses, tokens, or other private data, not even temporarily.
+- Ask before anything that costs money.
+- Don't publish anything and don't upload to App Store Connect or TestFlight without approval.
+- End every session with a short summary: what was built and how to try it.
