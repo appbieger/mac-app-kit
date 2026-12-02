@@ -2,7 +2,7 @@
 
 The single source of truth for how appbieger builds, tests, and ships macOS apps. Every app repository links to this file from its `CLAUDE.md`. Change a rule here, not in an app.
 
-Version: 1.0.0 (2026-12-01). Derived from XHome Menue.
+Version: 1.1.0 (2026-12-02). Derived from XHome Menue.
 
 ## Product and business model
 
@@ -68,10 +68,35 @@ Version: 1.0.0 (2026-12-01). Derived from XHome Menue.
 - Never rewrite an accepted ADR. Supersede it and set the old one to `Superseded`.
 - To deviate from these standards, write an ADR in the app first and ask for approval. If the deviation should apply to every app, change this file instead.
 
+## Branches
+
+Based on [GitHub Branching Name Best Practices](https://dev.to/jps27cse/github-branching-name-best-practices-49ei).
+
+- `main` is the only long-lived branch. It always builds and its tests pass.
+- Every change starts on its own branch from `main` and is deleted after it's merged.
+- A branch name is a prefix, a slash, and a short description: `<prefix>/<description>`.
+- The prefix says what the branch is for:
+
+  | Prefix | For |
+  |---|---|
+  | `feature/` | New features |
+  | `bugfix/` | Bug fixes |
+  | `hotfix/` | Urgent fixes for a released version |
+  | `design/` | UI and UX changes |
+  | `refactor/` | Better code structure without a change in behavior |
+  | `test/` | New or better tests |
+  | `doc/` | Documentation only |
+
+- The description has two to five words in lowercase English, separated by hyphens. Only `a-z`, `0-9`, and `-`.
+- It names the main task: `feature/add-fritzbox-plugin`, `bugfix/fix-counter-reset`, `design/native-settings-window`.
+- No generic words like `update`, `changes`, `stuff`, `misc`, or `wip`, and no names like `dev` or `test` alone.
+- A branch for a GitHub issue starts its description with the issue number: `bugfix/42-crash-after-wake`.
+- One branch has one purpose. If a change needs two prefixes, it's two branches.
+
 ## Working rules
 
 - Work in small steps. The app builds after every step, then commit.
-- Until the first App Store release, commit directly to `main`. Pull requests start after the first release.
+- Work on a short-lived branch named as in **Branches**, never directly on `main`. Until the first App Store release, merge it into `main` yourself once the tests pass. Pull requests start after the first release.
 - Never commit credentials, addresses, tokens, or other private data, not even temporarily.
 - Ask before anything that costs money.
 - Don't publish anything and don't upload to App Store Connect or TestFlight without approval.
