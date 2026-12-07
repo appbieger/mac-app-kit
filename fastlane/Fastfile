@@ -36,8 +36,23 @@ platform :mac do
       UI.user_error!("The certificate \"#{name}\" wasn't imported. Check the secrets.") unless identities.include?(name)
     end
 
+    # The App Store profile comes from the API key (created if missing), so no per-app secret is needed.
+    # A PROVISIONING_PROFILE secret still wins, for apps set up before v1.2.0.
     profile = File.join(Dir.tmpdir, "app.provisionprofile")
-    File.binwrite(profile, ENV.fetch("PROVISIONING_PROFILE").unpack1("m"))
+    if ENV["PROVISIONING_PROFILE"].to_s.empty?
+      profile = get_provisioning_profile(
+        api_key: api_key,
+        platform: "macos",
+        app_identifier: bundle_id,
+        # Our own name, so Xcode-managed profiles (which fail with manual signing) are never picked.
+        provisioning_name: "#{bundle_id} AppStore",
+        ignore_profiles_with_different_name: true,
+        output_path: Dir.tmpdir,
+        filename: File.basename(profile)
+      )
+    else
+      File.binwrite(profile, ENV["PROVISIONING_PROFILE"].unpack1("m"))
+    end
     install_provisioning_profile(path: profile)
     profile_uuid = FastlaneCore::ProvisioningProfile.uuid(profile)
 

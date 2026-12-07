@@ -29,7 +29,7 @@ on:
       APP_CERTIFICATE: { required: true }
       INSTALLER_CERTIFICATE: { required: true }
       CERTIFICATE_PASSWORD: { required: true }
-      PROVISIONING_PROFILE: { required: true }
+      PROVISIONING_PROFILE: { required: false } # fetched with the API key when missing
       TEAM_ID: { required: true }
 
 jobs:

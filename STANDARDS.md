@@ -59,7 +59,7 @@ Version: 1.1.0 (2026-12-02). Derived from XHome Menue.
 - App Store texts live in `fastlane/metadata/<locale>/` for `de-DE` and `en-US`, plus `review_information/notes.txt` with demo-mode instructions for the reviewer.
 - A tag `vX.Y.Z` starts the reusable `release.yml` workflow. It builds, signs, and uploads build, texts, and screenshots to App Store Connect through the shared Fastfile.
 - Submitting for review stays a manual step in App Store Connect.
-- Signing certificates, provisioning profile, and the App Store Connect API key are GitHub secrets in the `app-store` environment, never in the repository.
+- Signing certificates and the App Store Connect API key are GitHub secrets in the `app-store` environment, never in the repository. `scripts/set-release-secrets.sh` sets them from the Keychain. The provisioning profile is fetched with the API key.
 
 ## Architecture decisions
 

@@ -54,11 +54,20 @@ import_from_git(url: "https://github.com/appbieger/mac-app-kit", path: "fastlane
 
 ## Secrets
 
-Store these in the app repository's `app-store` environment:
+The release workflow reads these from the app repository's `app-store` environment. They are the same for every app:
 
-- `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_CONTENT` (base64 `.p8`)
+- `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_CONTENT` (base64 `.p8`; the key needs the Admin role to create profiles)
 - `APP_CERTIFICATE`, `INSTALLER_CERTIFICATE` (base64 `.p12`), `CERTIFICATE_PASSWORD`
-- `PROVISIONING_PROFILE` (base64), `TEAM_ID`
+- `TEAM_ID`
+
+Enter them once into the login Keychain, then set them per app with one command (needs admin rights on the repository):
+
+```bash
+scripts/set-release-secrets.sh store
+scripts/set-release-secrets.sh OWNER/REPO
+```
+
+The App Store provisioning profile is fetched with the API key, named `<bundle id> AppStore`, and created if missing. An optional `PROVISIONING_PROFILE` secret (base64) overrides it.
 
 ## Versioning
 
