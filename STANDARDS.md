@@ -2,7 +2,7 @@
 
 The single source of truth for how appbieger builds, tests, and ships macOS apps. Every app repository links to this file from its `CLAUDE.md`. Change a rule here, not in an app.
 
-Version: 1.1.0 (2026-12-02). Derived from XHome Menue.
+Version: 1.3.0 (2026-12-22). Derived from XHome Menue.
 
 ## Product and business model
 
@@ -96,7 +96,7 @@ Based on [GitHub Branching Name Best Practices](https://dev.to/jps27cse/github-b
 ## Working rules
 
 - Work in small steps. The app builds after every step, then commit.
-- Work on a short-lived branch named as in **Branches**, never directly on `main`. Until the first App Store release, merge it into `main` yourself once the tests pass. Pull requests start after the first release.
+- Work on a short-lived branch named as in **Branches**, never directly on `main`. Once the tests pass locally, merge it into `main` yourself and push, before and after the first App Store release. No pull requests for the developer's own changes.
 - Never commit credentials, addresses, tokens, or other private data, not even temporarily.
 - Ask before anything that costs money.
 - Don't publish anything and don't upload to App Store Connect or TestFlight without approval.
