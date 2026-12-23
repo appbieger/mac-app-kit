@@ -36,7 +36,7 @@ An app's `.github/workflows/tests.yml`:
 ```yaml
 on:
   push:
-    branches: [main]
+    branches: ["**"]
 permissions:
   contents: write
 jobs:
@@ -44,6 +44,7 @@ jobs:
     uses: appbieger/mac-app-kit/.github/workflows/tests.yml@v1
     with:
       project: TrafficMonitor
+      commit-screenshots: ${{ github.ref == 'refs/heads/main' }}
 ```
 
 An app's `fastlane/Fastfile`:

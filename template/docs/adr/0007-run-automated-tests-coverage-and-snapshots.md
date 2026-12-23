@@ -12,7 +12,7 @@ Automated tests are the safety net that catches regressions an AI coding session
 - Unit tests cover the core logic listed in `CLAUDE.md`.
 - UI tests run the main flows in demo mode.
 - Snapshot tests compare the app's own views against reference images in light and dark mode, German and English, using swift-snapshot-testing as a test-only dependency.
-- The kit's reusable `tests.yml` runs all tests on every push to `main` and reports coverage in the job summary.
+- The kit's reusable `tests.yml` runs all tests on every push to any branch and reports coverage in the job summary.
 - No fixed overall percentage. Coverage of the core logic must not drop.
 
 ## Consequences

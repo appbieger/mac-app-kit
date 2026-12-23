@@ -2,7 +2,7 @@
 
 The single source of truth for how appbieger builds, tests, and ships macOS apps. Every app repository links to this file from its `CLAUDE.md`. Change a rule here, not in an app.
 
-Version: 1.3.0 (2026-12-22). Derived from XHome Menue.
+Version: 1.4.0 (2026-12-23). Derived from XHome Menue.
 
 ## Product and business model
 
@@ -43,15 +43,16 @@ Version: 1.3.0 (2026-12-22). Derived from XHome Menue.
 - Main flows have UI tests that run in demo mode.
 - The app's own views have snapshot tests in light and dark mode, German and English. Record reference images only for intended UI changes, on the CI runner's macOS version, and say so in the commit.
 - No fixed coverage percentage. Coverage of the core logic must not drop.
-- GitHub Actions runs all tests with coverage on every push to `main` (reusable workflow `tests.yml`).
-- Until version 1.0 is live, run only unit and snapshot tests locally before a commit and check the CI result before the session ends. After 1.0, run all tests before every commit.
+- GitHub Actions runs all tests with coverage on every push to any branch (reusable workflow `tests.yml`). Only `main` commits screenshots.
+- Run only unit and snapshot tests locally before a commit. UI tests run on GitHub Actions, because they take over the mouse and keyboard of the developer's Mac.
+- Push the branch and wait until its run on GitHub Actions is green before merging into `main`.
 - Never commit with failing tests.
 
 ## Screenshots and user guide
 
 - `ScreenshotUITests` captures every screen in demo mode, in both languages and appearances, with names like `en-light-02-setup-welcome`.
 - CI exports them to `docs/screenshots/<language>-<appearance>/` and commits changes back with `docs: update screenshots [skip ci]`.
-- App Store screenshots are composed locally on a Retina Mac into `fastlane/store/` and committed after a visual check.
+- App Store screenshots are composed locally on a Retina Mac into `fastlane/store/` and committed after a visual check. This takes over the screen, so ask for a good moment first.
 - Every user-visible change updates both user guides and the screenshot list in the same commit.
 
 ## Release
@@ -96,7 +97,7 @@ Based on [GitHub Branching Name Best Practices](https://dev.to/jps27cse/github-b
 ## Working rules
 
 - Work in small steps. The app builds after every step, then commit.
-- Work on a short-lived branch named as in **Branches**, never directly on `main`. Once the tests pass locally, merge it into `main` yourself and push, before and after the first App Store release. No pull requests for the developer's own changes.
+- Work on a short-lived branch named as in **Branches**, never directly on `main`. Once the unit and snapshot tests pass locally and all tests pass on GitHub Actions, merge it into `main` yourself and push, before and after the first App Store release. No pull requests for the developer's own changes.
 - Never commit credentials, addresses, tokens, or other private data, not even temporarily.
 - Ask before anything that costs money.
 - Don't publish anything and don't upload to App Store Connect or TestFlight without approval.
