@@ -2,7 +2,7 @@
 
 The single source of truth for how appbieger builds, tests, and ships macOS apps. Every app repository links to this file from its `CLAUDE.md`. Change a rule here, not in an app.
 
-Version: 1.4.0 (2026-12-23). Derived from XHome Menue.
+Version: 1.5.0 (2026-12-24). Derived from XHome Menue.
 
 ## Product and business model
 
@@ -35,7 +35,19 @@ Version: 1.4.0 (2026-12-23). Derived from XHome Menue.
 - Menu bar apps use `MenuBarExtra` and have no Dock icon.
 - App Sandbox on, only the entitlements the app needs.
 - Credentials live in the Keychain, never in files, `UserDefaults`, or the repository.
-- Every app has a built-in offline demo mode. App Review, UI tests, and screenshots use it.
+- Every app has a built-in offline demo mode. See **Demo mode**.
+
+## Demo mode
+
+Every app has a demo mode with example content, from the first version. Users, App Review, UI tests, and all automatic screenshots use it.
+
+- Users can start it in the app, without an account, a device, or the Terminal: on the first start and later from a menu. The app shows that it's a demo and has a way out.
+- The launch argument `-demo` starts the app in the demo and keeps it there, for UI tests and screenshots.
+- The demo works offline and has its own storage and settings. It never reads or changes the user's real data.
+- Every demo starts with the same fresh example content.
+- The example content is invented, in German and English, and shows every main feature. It never contains real names, addresses, prices, or files, not even the developer's own.
+- Screenshots never show real data.
+- Tests check that the demo leaves real data alone.
 
 ## Tests
 
