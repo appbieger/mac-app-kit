@@ -68,6 +68,13 @@ scripts/set-release-secrets.sh store
 scripts/set-release-secrets.sh OWNER/REPO
 ```
 
+The Keychain service `appbieger-release` is the one central place for the values. This repository is public, so never commit the values here, only where to find them:
+
+- `ASC_ISSUER_ID`: App Store Connect → Users and Access → Integrations → App Store Connect API, above the list of keys. `ASC_KEY_ID` is in that list and in the name of the key file, `AuthKey_<key ID>.p8`.
+- `TEAM_ID`: the code in parentheses at the end of the certificate names.
+- `APP_CERTIFICATE` and `INSTALLER_CERTIFICATE`: the "Apple Distribution" and "3rd Party Mac Developer Installer" identities of that team. Export only these two. `security export -t identities` exports every identity in the Keychain, also those of other companies.
+- `CERTIFICATE_PASSWORD`: chosen when exporting the two `.p12` files, the same for both.
+
 The App Store provisioning profile is fetched with the API key, named `<bundle id> AppStore`, and created if missing. An optional `PROVISIONING_PROFILE` secret (base64) overrides it.
 
 ## Versioning
