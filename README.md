@@ -11,6 +11,7 @@ Shared standards, CI workflows, and release pipeline for appbieger's macOS apps.
 | `.github/workflows/release.yml` | Reusable workflow: build, sign, and upload a tagged version to App Store Connect. |
 | `fastlane/Fastfile` | Shared `release` lane. Apps import it with `import_from_git`. |
 | `scripts/export-screenshots.sh` | Exports named UI test attachments to `docs/screenshots/`. |
+| `scripts/register-runners.sh` | Registers self-hosted runners for repositories. Only inside a virtual machine, see **Self-hosted runners** in `STANDARDS.md`. |
 | `scripts/new-app.sh` | Creates a new app repository from `template/`. |
 | `docs/migrate-xhome-menue.md` | Steps to move XHome Menue onto the kit. |
 | `template/` | Starter files: `CLAUDE.md`, standard ADRs, issue templates, caller workflows, fastlane setup, `Feedback.swift`. |

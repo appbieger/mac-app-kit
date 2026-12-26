@@ -2,7 +2,7 @@
 
 The single source of truth for how appbieger builds, tests, and ships macOS apps. Every app repository links to this file from its `CLAUDE.md`. Change a rule here, not in an app.
 
-Version: 1.5.0 (2026-12-24). Derived from XHome Menue.
+Version: 1.6.0 (2026-12-26). Derived from XHome Menue.
 
 ## Product and business model
 
@@ -59,6 +59,18 @@ Every app has a demo mode with example content, from the first version. Users, A
 - Run only unit and snapshot tests locally before a commit. UI tests run on GitHub Actions, because they take over the mouse and keyboard of the developer's Mac.
 - Push the branch and wait until its run on GitHub Actions is green before merging into `main`.
 - Never commit with failing tests.
+
+## Self-hosted runners
+
+A self-hosted GitHub Actions runner always runs in a virtual machine, never directly on a Mac. This applies to every Mac, also to one that does nothing else.
+
+- UI tests take over the mouse and keyboard. In a virtual machine they don't disturb anyone, and nothing on the Mac disturbs them.
+- A job can run any code. In a virtual machine it doesn't reach the files, the Keychain, or the accounts of the Mac.
+- Runners for public and private repositories never share a virtual machine. Code from a pull request to a public repository must not reach a private one.
+- `scripts/register-runners.sh` runs inside the virtual machine. It stops if it's started directly on a Mac. Don't work around that.
+- macOS allows at most two running macOS virtual machines per Mac. Plan the repositories around that instead of falling back to a runner on the Mac itself.
+- Before you add, move, or rename runners or their labels, check which workflows use them and whether another session is already working on it.
+- This repository is public. Names of machines, addresses, and tokens don't belong here.
 
 ## Screenshots and user guide
 

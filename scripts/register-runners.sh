@@ -1,6 +1,7 @@
 #!/bin/bash
-# Registriert diesen Mac als selbst gehosteten GitHub-Actions-Runner für jedes übergebene Repo.
+# Registriert diese virtuelle Maschine als selbst gehosteten GitHub-Actions-Runner für jedes übergebene Repo.
 # Aufruf: ./register-runners.sh owner/repo1 owner/repo2 ...
+# Läuft nur in einer virtuellen Maschine, nie direkt auf einem Mac (STANDARDS.md, „Self-hosted runners“).
 # Voraussetzung: gh ist installiert und angemeldet (gh auth login), mit Admin-Recht auf die Repos.
 # Ein Runner pro Repo, alle mit den Labels "self-hosted,macOS,pool".
 
@@ -8,6 +9,19 @@ set -euo pipefail
 
 if [ "$#" -eq 0 ]; then
   echo "Aufruf: $0 owner/repo [owner/repo ...]" >&2
+  exit 1
+fi
+
+if [ "$(sysctl -n kern.hv_vmm_present 2>/dev/null || echo 0)" != "1" ]; then
+  echo "Abbruch: Das hier ist keine virtuelle Maschine. Runner laufen nie direkt auf einem Mac." >&2
+  echo "Siehe „Self-hosted runners“ in STANDARDS.md." >&2
+  exit 1
+fi
+
+# Öffentliche und private Repos teilen sich keine virtuelle Maschine.
+VISIBILITY="$(for REPO in "$@"; do gh api "repos/$REPO" --jq .private; done | sort -u)"
+if [ "$(echo "$VISIBILITY" | wc -l)" -ne 1 ]; then
+  echo "Abbruch: Öffentliche und private Repos brauchen getrennte virtuelle Maschinen." >&2
   exit 1
 fi
 
