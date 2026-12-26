@@ -2,7 +2,7 @@
 
 The single source of truth for how appbieger builds, tests, and ships macOS apps. Every app repository links to this file from its `CLAUDE.md`. Change a rule here, not in an app.
 
-Version: 1.7.0 (2026-12-26). Derived from XHome Menue.
+Version: 1.7.1 (2026-12-26). Derived from XHome Menue.
 
 ## Product and business model
 

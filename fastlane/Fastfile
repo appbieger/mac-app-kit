@@ -13,6 +13,7 @@ platform :mac do
     bundle_id = CredentialsManager::AppfileConfig.try_fetch_value(:app_identifier)
     UI.user_error!("Set app_identifier in fastlane/Appfile.") if bundle_id.to_s.empty?
 
+    own_keychain = ENV["MATCH_KEYCHAIN_NAME"].to_s.empty?
     setup_ci
     api_key = app_store_connect_api_key(
       key_id: ENV.fetch("ASC_KEY_ID"),
@@ -88,5 +89,18 @@ platform :mac do
       # precheck fails for a Mac app with an API key.
       run_precheck_before_submit: false
     )
+  ensure
+    # A self-hosted runner keeps its files. Without this, the signing keys stay on it, and macOS asks for the password
+    # of the locked keychain in front of every later UI test. This also makes the previous default keychain the default.
+    %w[APP INSTALLER].each { |kind| FileUtils.rm_f(File.join(Dir.tmpdir, "#{kind}.p12")) }
+    keychain = ENV["MATCH_KEYCHAIN_NAME"].to_s
+    if own_keychain && !keychain.empty?
+      begin
+        delete_keychain(name: keychain)
+      rescue StandardError => error
+        # Don't hide why the release itself failed.
+        UI.error("The temporary keychain is still on this Mac: #{error.message}")
+      end
+    end
   end
 end
