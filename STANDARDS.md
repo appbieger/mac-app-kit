@@ -2,7 +2,7 @@
 
 The single source of truth for how appbieger builds, tests, and ships macOS apps. Every app repository links to this file from its `CLAUDE.md`. Change a rule here, not in an app.
 
-Version: 1.6.0 (2026-12-26). Derived from XHome Menue.
+Version: 1.7.0 (2026-12-26). Derived from XHome Menue.
 
 ## Product and business model
 
@@ -11,6 +11,14 @@ Version: 1.6.0 (2026-12-26). Derived from XHome Menue.
 - The app name and icon aren't covered by the MIT License. The README says so.
 - No tracking and no analytics. Data goes only to the user's own devices and services.
 - Build only what the MVP in `docs/roadmap.md` lists. Put extra ideas in `IDEAS.md`.
+
+## Register the app
+
+- Every repository that uses this kit, through its standards, workflows, or Fastfile, has a line in [`APPS.md`](https://github.com/appbieger/mac-app-kit/blob/main/APPS.md) in this repository.
+- Add the line when the app starts to use the kit. Update it when the repository is renamed, stops using the kit, or starts or stops using self-hosted runners.
+- If a session finds that its app isn't listed, it adds the line itself.
+- This repository is public. Ask the developer before you add a private repository, because its name becomes visible to everyone.
+- Before a change to the kit that affects apps, go through the list.
 
 ## Support
 

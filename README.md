@@ -7,6 +7,7 @@ Shared standards, CI workflows, and release pipeline for appbieger's macOS apps.
 | Path | Purpose |
 | --- | --- |
 | `STANDARDS.md` | The rules every app follows. Each app's `CLAUDE.md` links here. |
+| `APPS.md` | All apps that use the kit. Every app adds itself. |
 | `.github/workflows/tests.yml` | Reusable workflow: build, all tests, coverage summary, screenshot export and commit. |
 | `.github/workflows/release.yml` | Reusable workflow: build, sign, and upload a tagged version to App Store Connect. |
 | `fastlane/Fastfile` | Shared `release` lane. Apps import it with `import_from_git`. |
@@ -28,7 +29,7 @@ scripts/new-app.sh \
   ../traffic-monitor-app
 ```
 
-Then create the Xcode project with the same project and scheme name inside the new folder, and add the GitHub secrets listed below.
+Then add the app to `APPS.md`, create the Xcode project with the same project and scheme name inside the new folder, and add the GitHub secrets listed below.
 
 ## Use the shared workflows
 
