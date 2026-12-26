@@ -14,11 +14,11 @@ Version: 1.7.0 (2026-12-26). Derived from XHome Menue.
 
 ## Register the app
 
-- Every repository that uses this kit, through its standards, workflows, or Fastfile, has a line in [`APPS.md`](https://github.com/appbieger/mac-app-kit/blob/main/APPS.md) in this repository.
+- Every public repository that uses this kit, through its standards, workflows, or Fastfile, has a line in [`APPS.md`](https://github.com/appbieger/mac-app-kit/blob/main/APPS.md) in this repository.
 - Add the line when the app starts to use the kit. Update it when the repository is renamed, stops using the kit, or starts or stops using self-hosted runners.
 - If a session finds that its app isn't listed, it adds the line itself.
-- This repository is public. Ask the developer before you add a private repository, because its name becomes visible to everyone.
-- Before a change to the kit that affects apps, go through the list.
+- Only public repositories go into `APPS.md`, because everyone can read it. Private repositories go into the developer's private list. Never name them, or the place of that list, in this repository. If you don't know where the list is, ask the developer.
+- Before a change to the kit that affects apps, go through both lists.
 
 ## Support
 

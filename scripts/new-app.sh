@@ -44,5 +44,5 @@ Next steps:
   1. Create the Xcode project "$project" (SwiftUI, macOS 14, App Sandbox) in $target and add $project/Core/Feedback.swift.
   2. git init, commit, and create the public repository $repo.
   3. Add the secrets from the kit README to the app-store environment.
-  4. Add the app to APPS.md in mac-app-kit.
+  4. Add the app to APPS.md in mac-app-kit if its repository is public.
 NEXT
