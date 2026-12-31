@@ -74,15 +74,21 @@ jobs:
         run: .mac-app-kit/scripts/export-screenshots.sh TestResults.xcresult
       - name: Upload screenshots
         if: always()
+        # A full artifact storage must not turn passed tests red.
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: screenshots
           path: docs/screenshots
           if-no-files-found: ignore
       - name: Upload test results
         if: failure()
+        # A full artifact storage must not turn passed tests red.
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: TestResults
           path: TestResults.xcresult
 
