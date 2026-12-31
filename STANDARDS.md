@@ -2,7 +2,32 @@
 
 The single source of truth for how appbieger builds, tests, and ships macOS apps. Every app repository links to this file from its `CLAUDE.md`. Change a rule here, not in an app.
 
-Version: 1.7.1 (2026-12-26). Derived from XHome Menue.
+Version: 1.8.0 (2026-12-31). Derived from XHome Menue.
+
+## Principles
+
+Two principles apply to every change in every app, new or old. If another rule in this file leaves a choice open, they decide.
+
+**Keep it simple (KISS)**
+
+- Choose the simplest solution that does what is needed today. Don't build for needs nobody has yet.
+- Before adding code, check whether something can be removed, reused, or done with what Apple's frameworks already offer.
+- Add an abstraction, a setting, or a layer only when a second real case needs it.
+- Simple also means simple to use: fewer steps, fewer options, plain words.
+- Simple never means leaving out error handling, protection against data loss, security, or accessibility.
+
+**Test first (TDD)**
+
+- For logic and data (calculations, parsing, storage, sync, state), write the test first and see it fail for the expected reason. Then write just enough code to pass it, and clean up while the tests stay green.
+- A bug fix starts with a test that reproduces the bug.
+- Views and layout may be built first. Cover them with UI and snapshot tests before the merge, and move logic out of views so it can be tested first.
+- A throwaway experiment needs no tests. Delete it, then build the real version test first.
+- A test checks behavior, not how the code is built inside.
+
+**Existing code**
+
+- Don't rewrite working code only to follow these principles. Apply them to the part you change: if its behavior has no test yet, write one that pins it down before changing it.
+- Put larger simplifications in `IDEAS.md` or an issue instead of mixing them into another change.
 
 ## Product and business model
 
@@ -59,7 +84,7 @@ Every app has a demo mode with example content, from the first version. Users, A
 
 ## Tests
 
-- New or changed core logic comes with unit tests (XCTest or Swift Testing).
+- New or changed core logic starts with a failing unit test (XCTest or Swift Testing), see **Principles**.
 - Main flows have UI tests that run in demo mode.
 - The app's own views have snapshot tests in light and dark mode, German and English. Record reference images only for intended UI changes, on the CI runner's macOS version, and say so in the commit.
 - No fixed coverage percentage. Coverage of the core logic must not drop.
